@@ -1,85 +1,57 @@
-<br/>
-<div class="panel-group" id="accordion">
-	<div class="panel panel-info">
-		<div class="panel-heading">
-		<a data-toggle="collapse" data-parent="#accordion" href="#sms_help">Информация</a>
-		</div>
-		<div class="panel-body collapse" id="sms_help">
-		Модуль получает шутки, анекдоты с сайта ржунемогу.
-			
-			</br>     </br>
-
-	
-		</div> </div> </div>
-
-
-
-
-
-
-
-<div class="panel-group" id="accordion">
-	<div class="panel panel-info">
-		<div class="panel-heading">
-		<a data-toggle="collapse" data-parent="#accordion" href="#event">Запуск из сценариев</a>
-		</div>
-		<div class="panel-body collapse" id="event">
-
-Для проговаривания шутки из сцегариев, добавьте следующий код:<br>
-<code><b>
-include_once(DIR_MODULES . 'sayjokes/sayjokes.class.php');<br>
-$sj = new sayjokes();<br>
-$sj->getjoke(номер);</b></code> <br>
-<br><br>			
-Где номер может быть следующим: <br>
-1 - Анекдот;<br>
-2 - Рассказы;<br>
-3 - Стишки;<br>
-4 - Афоризмы;<br>
-5 - Цитаты;<br>
-6 - Тосты;<br>
-8 - Статусы;  <br>
-11 - Анекдот (+18);<br>
-12 - Рассказы (+18);<br>
-13 - Стишки (+18);<br>
-14 - Афоризмы (+18);<br>
-15 - Цитаты (+18);<br>
-16 - поздравления (+18);<br>
-18 - Статусы (+18);<br>
-	
-	</b></code> 			
-
-		</div> </div> </div>
-
-
-
-<div class="panel-group" id="accordion">
-	<div class="panel panel-info">
-		<div class="panel-heading">
-		<a data-toggle="collapse" data-parent="#accordion" href="#cont">Контактная информация</a>
-		</div>
-		<div class="panel-body collapse" id="cont">
-		<p><b>
-<a href="https://github.com/directman66/majordomo-yandexweather" target="_blank">Ссылка на репозиторий</a><br>
-<a href="https://majordomo.smartliving.ru/forum/viewtopic.php?f=5&t=5449#p79567" target="_blank">Тема на форуме</a>.<br></b></br>
-		</div> </div> </div>
-
-<div class="panel-group" id="accordion">
-	<div class="panel panel-info">
-		<div class="panel-heading">
-		<a data-toggle="collapse" data-parent="#accordion" href="#bax">Поддержать разработку</a>
-		</div>
-		<div class="panel-body collapse" id="bax">
-
+<br>
+<div class="panel-group" id="sayjokes_help">
+<div class="panel panel-info">
+	<div class="panel-heading"><a data-toggle="collapse" data-parent="#sayjokes_help" href="#sayjokes_info"><#LANG_SAYJOKES_HELP_INFO#></a></div>
+	<div class="panel-body collapse" id="sayjokes_info">
+<p><#LANG_SAYJOKES_HELP_INFO_TEXT#></p>
+	</div>
+</div>
+<div class="panel panel-info">
+	<div class="panel-heading"><a data-toggle="collapse" data-parent="#sayjokes_help" href="#sayjokes_scripts"><#LANG_SAYJOKES_HELP_SCRIPTS#></a></div>
+	<div class="panel-body collapse" id="sayjokes_scripts">
+<p><#LANG_SAYJOKES_HELP_SAY#></p>
+<pre>include_once(DIR_MODULES . 'sayjokes/sayjokes.class.php');
+$sj = new sayjokes();
+$sj->getjoke(<#LANG_SAYJOKES_HELP_CATEGORY#>);</pre>
+<p><#LANG_SAYJOKES_HELP_QUEUE#></p>
+<pre>include_once(DIR_MODULES . 'sayjokes/sayjokes.class.php');
+$sj = new sayjokes();
+$sj->queueJoke(<#LANG_SAYJOKES_HELP_CATEGORY#>);</pre>
+<p><#LANG_SAYJOKES_HELP_TEXT_ONLY#></p>
+<pre>include_once(DIR_MODULES . 'sayjokes/sayjokes.class.php');
+$sj = new sayjokes();
+$sj->getJokeText(<#LANG_SAYJOKES_HELP_CATEGORY#>);</pre>
+<p><#LANG_SAYJOKES_HELP_CATEGORIES#></p>
+<ul>
+<li><code>1</code> — <#LANG_SAYJOKES_CAT_1#></li>
+<li><code>2</code> — <#LANG_SAYJOKES_CAT_2#></li>
+<li><code>3</code> — <#LANG_SAYJOKES_CAT_3#></li>
+<li><code>4</code> — <#LANG_SAYJOKES_CAT_4#></li>
+<li><code>5</code> — <#LANG_SAYJOKES_CAT_5#></li>
+<li><code>6</code> — <#LANG_SAYJOKES_CAT_6#></li>
+<li><code>7</code> — <#LANG_SAYJOKES_CAT_7#></li>
+<li><code>8</code> — <#LANG_SAYJOKES_CAT_8#></li>
+<li><code>11</code> — <#LANG_SAYJOKES_CAT_1#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>12</code> — <#LANG_SAYJOKES_CAT_2#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>13</code> — <#LANG_SAYJOKES_CAT_3#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>14</code> — <#LANG_SAYJOKES_CAT_4#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>15</code> — <#LANG_SAYJOKES_CAT_5#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>16</code> — <#LANG_SAYJOKES_CAT_6#> <#LANG_SAYJOKES_ADULT#></li>
+<li><code>18</code> — <#LANG_SAYJOKES_CAT_8#> <#LANG_SAYJOKES_ADULT#></li>
+</ul>
+	</div>
+</div>
+<div class="panel panel-info">
+	<div class="panel-heading"><a data-toggle="collapse" data-parent="#sayjokes_help" href="#sayjokes_contacts"><#LANG_SAYJOKES_HELP_CONTACTS#></a></div>
+	<div class="panel-body collapse" id="sayjokes_contacts">
+<p><a href="https://github.com/directman66/majordomo-sayjokes" target="_blank"><#LANG_SAYJOKES_HELP_REPO#></a><br>
+<a href="https://majordomo.smartliving.ru/forum/viewtopic.php?f=5&t=5449#p79567" target="_blank"><#LANG_SAYJOKES_HELP_FORUM#></a></p>
+	</div>
+</div>
+<div class="panel panel-info">
+	<div class="panel-heading"><a data-toggle="collapse" data-parent="#sayjokes_help" href="#sayjokes_donate"><#LANG_SAYJOKES_HELP_DONATE#></a></div>
+	<div class="panel-body collapse" id="sayjokes_donate">
 [#inc rekv.html#]
-
-		</div> </div> </div>
-
-                                                                                                         
-	
+	</div>
 </div>
-
-
-	
 </div>
-
