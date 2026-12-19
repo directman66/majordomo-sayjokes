@@ -1,0 +1,35 @@
+<br>
+[#if OK#]<div class="alert alert-success"><#LANG_DATA_SAVED#></div>[#endif#]
+<form action="?" method="post" class="form-horizontal">
+<div class="form-group">
+	<label class="col-lg-3 control-label"><#LANG_SOURCE#>:</label>
+	<div class="col-lg-5">
+		<select name="source" class="form-control">
+			<option value="auto"[#if SOURCE=="auto"#] selected[#endif#]><#LANG_SAYJOKES_SOURCE_AUTO#></option>
+			<option value="rzhunemogu"[#if SOURCE=="rzhunemogu"#] selected[#endif#]><#LANG_SAYJOKES_SOURCE_RZHUNEMOGU#></option>
+			<option value="anekdot"[#if SOURCE=="anekdot"#] selected[#endif#]><#LANG_SAYJOKES_SOURCE_ANEKDOT#></option>
+		</select>
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-lg-3 control-label"><#LANG_SAYJOKES_CHUNK_LEN#>:</label>
+	<div class="col-lg-2"><input type="number" min="0" name="chunk_len" value="[#CHUNK_LEN#]" class="form-control"></div>
+	<div class="col-lg-4"><p class="help-block"><#LANG_SAYJOKES_CHUNK_LEN_HINT#></p></div>
+</div>
+<div class="form-group">
+	<label class="col-lg-3 control-label"><#LANG_SAYJOKES_MAX_LEN#>:</label>
+	<div class="col-lg-2"><input type="number" min="0" name="max_len" value="[#MAX_LEN#]" class="form-control"></div>
+	<div class="col-lg-4"><p class="help-block"><#LANG_SAYJOKES_MAX_LEN_HINT#></p></div>
+</div>
+<div class="form-group">
+	<label class="col-lg-3 control-label"><#LANG_SAYJOKES_SAY_LEVEL#>:</label>
+	<div class="col-lg-2"><input type="number" min="0" name="say_level" value="[#SAY_LEVEL#]" class="form-control"></div>
+</div>
+<div class="form-group">
+	<div class="col-lg-offset-3 col-lg-5">
+		<button type="submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+	</div>
+</div>
+<input type="hidden" name="view_mode" value="update_settings">
+<input type="hidden" name="tab" value="settings">
+</form>
