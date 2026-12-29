@@ -5,13 +5,24 @@
 * @copyright http://smartliving.ru (c)
 * @version 0.6 (fixed RSS path)
 */
+include_once(dirname(__FILE__) . '/sayjokes_text.inc.php');
 class sayjokes extends module {
 
     function __construct() {
         $this->name = "sayjokes";
-        $this->title = "Ржунемогу";
+        $this->title = $this->t('SAYJOKES_TITLE', 'SayJokes');
         $this->module_category = "<#LANG_SECTION_APPLICATIONS#>";
         $this->checkInstalled();
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        return sayjokes_text($key, $default);
     }
 
     function saveParams($data = 0) {
@@ -75,23 +86,32 @@ class sayjokes extends module {
         $err = curl_error($ch);
         curl_close($ch);
         if ($err) {
-            DebMes("SayJokes cURL error: " . $err);
+            DebMes(sprintf($this->t('SAYJOKES_LOG_CURL_ERROR', 'SayJokes cURL error: %s'), $err));
         }
         return $res;
     }
 
     function getjoke($ctype = 1, $attempt = 0) {
-        $pretext = array('Слушай', 'Слушайте шутку', 'Слушай анекдот', 'Вот шутка смешная', 'Еще шутка');
+        $pretext = array(
+            $this->t('SAYJOKES_PRETEXT_LISTEN', 'Listen'),
+            $this->t('SAYJOKES_PRETEXT_JOKE', 'Listen to a joke'),
+            $this->t('SAYJOKES_PRETEXT_ANECDOTE', 'Listen to an anecdote'),
+            $this->t('SAYJOKES_PRETEXT_FUNNY', 'Here is a funny joke'),
+            $this->t('SAYJOKES_PRETEXT_ANOTHER', 'Another joke'),
+        );
         $rss_file = 'export_j.xml';
 
         if ($ctype == 2 || $ctype == 7 || $ctype == 9 || $ctype == 10 || $ctype == 12) {
-            $pretext = array('Слушай рассказ');
+            $pretext = array($this->t('SAYJOKES_PRETEXT_STORY', 'Listen to a story'));
             $rss_file = 'export_o.xml';
         } elseif ($ctype == 3 || $ctype == 13) {
-            $pretext = array('Слушай стишок');
+            $pretext = array($this->t('SAYJOKES_PRETEXT_POEM', 'Listen to a poem'));
             $rss_file = 'export_c.xml';
         } elseif ($ctype == 4 || $ctype == 5 || $ctype == 14 || $ctype == 15) {
-            $pretext = array('Слушай афоризм', 'Слушай цитату');
+            $pretext = array(
+                $this->t('SAYJOKES_PRETEXT_APHORISM', 'Listen to an aphorism'),
+                $this->t('SAYJOKES_PRETEXT_QUOTE', 'Listen to a quote'),
+            );
             $rss_file = 'export_a.xml';
         }
 
@@ -101,7 +121,7 @@ class sayjokes extends module {
         $res = $this->fetchUrl($url);
         
         if (!$res) {
-            DebMes("SayJokes: пустой ответ от $url");
+            DebMes(sprintf($this->t('SAYJOKES_LOG_EMPTY_RESPONSE', 'SayJokes: empty response from %s'), $url));
             return false;
         }
 
@@ -119,7 +139,7 @@ class sayjokes extends module {
             }
 
             if (empty($short_jokes)) {
-                DebMes("SayJokes: не найдено шуток короче 500 символов");
+                DebMes($this->t('SAYJOKES_LOG_NO_SHORT_JOKES', 'SayJokes: no jokes shorter than 500 characters found'));
                 return false;
             }
 
@@ -128,7 +148,7 @@ class sayjokes extends module {
             say($joke, 3);
             return $joke;
         } else {
-            DebMes("SayJokes: не удалось распарсить RSS. Начало ответа: " . mb_substr($res, 0, 200));
+            DebMes(sprintf($this->t('SAYJOKES_LOG_RSS_PARSE_FAILED', 'SayJokes: failed to parse RSS. Response start: %s'), mb_substr($res, 0, 200)));
             return false;
         }
     }
